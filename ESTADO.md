@@ -11,6 +11,7 @@ réplica PostgreSQL, estudo de 13 modelos, instalador, versão portátil e códi
 - iPhone: compilado e aberto em um Mac do GitHub (`.github/workflows/iphone.yml`, `ios/montar.sh`, `ios/simular.sh`). O .ipa sai sem assinatura e sem temporadas; `QUADRA_ROTA` abre direto em uma página, só para testes.
 - Primeira abertura sem temporadas oferece baixar a atual na própria tela.
 - Pré-jogo no celular: equipes lado a lado, e chance, minutos e pontos antes do boletim.
+- Telas estreitas: o campo de data não passa mais da borda no iPhone e os nomes longos cabem nos cartões de jogo (`.jg`).
 
 ## Novo na 10.4.0
 - Lesões (`internal/motor/ausencias.go`): duração mediana por região e gravidade, com Kaplan-Meier para contar quem ainda não voltou. G League à parte. `Situacao` traz dias fora, duração típica e amostra.
@@ -68,6 +69,7 @@ réplica PostgreSQL, estudo de 13 modelos, instalador, versão portátil e códi
 | Gerar_Executavel.cmd no Wine, com Go 1.27.4 para Windows | análise, testes Go com a base real e compilação | passou |
 | Android 14 simulado (x86_64), APK com 3 temporadas | percurso pelas 48 telas, claro e escuro, botão Voltar, exportar para Downloads, compartilhar, abrir `.quadra` do PC pelo seletor, reabrir, girar | sem erro; a temporada atual foi baixada e convertida dentro do aplicativo, e o placar veio da ESPN |
 | Android 14 simulado, APK com as 31 temporadas | 12 telas, inclusive 1996–97, 1997–98 e 2005–06 | sem erro; abre em cerca de 6 s e usa 303 MB de memória |
+| Android 14 simulado, 10.4.1 com 2 temporadas | Início, Jogos, Boletim, Previsões, pré-jogo, jogo, equipe, atleta e Sobre | sem erro; nenhum controle além da borda e nenhum nome cortado, por medição na página |
 | Ollama 0.40.26 no Linux | lista de modelos, confirmação e resposta, com um modelo minúsculo | passou; o texto do modelo de teste não tem valor |
 | Motor em ARM64 com qemu | API de estado, tabelas, arremessos, jogo e previsões; conversão de 2023–24 | respostas certas; conversão com as mesmas contagens |
 | iPhone simulado em um Mac do GitHub | `ios/simular.sh`: abre nove páginas, sai e volta, tema escuro | @IPHONE@ |
