@@ -39,7 +39,7 @@ body.recolhido #lateral a.it{justify-content:center}
 #abas a{padding:5px 2px 4px 10px;color:var(--tinta2);text-decoration:none;font-size:.9rem;max-width:190px;overflow:hidden;text-overflow:ellipsis}
 #abas [data-at] a{color:var(--tinta);font-weight:600}
 #abas button{border:0;background:none;color:var(--tinta2);padding:2px 7px;cursor:pointer}
-#conteudo{flex:1;overflow:auto;padding:20px 18px 48px;position:relative;outline:0}
+#conteudo{flex:1;overflow:auto;background:var(--fundo);padding:20px 18px 48px;position:relative;outline:0}
 #conteudo>*{max-width:1560px;margin-inline:auto}
 .pag{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);position:relative}
 .pag>*{position:relative}

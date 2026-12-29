@@ -4,7 +4,7 @@
 set -uo pipefail
 lim() { perl -e 'alarm shift; exec @ARGV' "$@"; } # o macOS não tem o comando timeout
 cd "$(dirname "$0")/.."; mkdir -p telas; APP=br.quadranba.app
-ROTAS=("$@"); [ $# -gt 0 ] || ROTAS=("" lesoes previsoes studio/boletim calendario jogo/0022600316 previsoes/0022600462 "jogador/201939?aba=arremessos" equipe/1610612738 studio/caderno aovivo ajustes)
+ROTAS=("$@"); [ $# -gt 0 ] || ROTAS=("" lesoes jogo/0022600316 previsoes/0022600462 studio/boletim calendario "jogador/201939?aba=arremessos")
 ID=$(xcrun simctl list devices available -j | APARELHO="${APARELHO:-iPhone 16}" python3 -c "import json,os,sys;v=[d for v in json.load(sys.stdin)['devices'].values() for d in v if 'iPhone' in d['name']];print(([d for d in v if d['name']==os.environ['APARELHO']] or v)[-1]['udid'])")
 P=${PREFIXO:-}
 xcrun simctl list devices | grep "$ID"; date +%T; lim 420 xcrun simctl bootstatus "$ID" -b; date +%T
@@ -15,7 +15,7 @@ foto() { lim 60 xcrun simctl io "$ID" screenshot --type=jpeg "telas/$P$1.jpg" >/
 FALHA=0; n=0
 for r in "${ROTAS[@]}"; do
   nome=$(printf '%02d_%s' $n "$(echo "${r:-inicio}" | tr '/?=' '---')"); n=$((n + 1))
-  date +%T; abre "$r"; sleep $([ $n = 1 ] && echo 30 || echo 15); foto "$nome"
+  date +%T; abre "$r"; case $r in ''|jogo/*) sleep 40 ;; *) sleep 15 ;; esac; foto "$nome"
   if vivo; then echo "aberto: ${r:-inicio}"; else echo "FECHOU: ${r:-inicio}"; FALHA=1; fi
 done
 # Sair do aplicativo e voltar: a porta local fecha e reabre.

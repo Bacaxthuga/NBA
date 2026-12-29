@@ -159,6 +159,9 @@ final class Tela: UIViewController, WKNavigationDelegate, WKUIDelegate {
     private func pintar(_ e: Bool) {
         escuro = e
         view.backgroundColor = e ? UIColor(red: 0x11 / 255, green: 0x33 / 255, blue: 0x38 / 255, alpha: 1) : .white
+        // Daqui em diante, um trecho ainda não desenhado aparece na cor da página, não na cor de abertura.
+        web?.backgroundColor = e ? UIColor(red: 0x0a / 255, green: 0x25 / 255, blue: 0x29 / 255, alpha: 1) : UIColor(red: 0xee / 255, green: 0xf4 / 255, blue: 0xf3 / 255, alpha: 1)
+        web?.isOpaque = true
         setNeedsStatusBarAppearanceUpdate()
     }
 }

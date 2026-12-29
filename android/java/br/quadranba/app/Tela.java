@@ -235,6 +235,7 @@ public final class Tela extends Activity {
             runOnUiThread(() -> {
                 int cor = escuro ? Color.rgb(0x11, 0x33, 0x38) : Color.WHITE;
                 raiz.setBackgroundColor(cor);
+                if (web != null) web.setBackgroundColor(escuro ? Color.rgb(0x0a, 0x25, 0x29) : Color.rgb(0xee, 0xf4, 0xf3));
                 getWindow().setStatusBarColor(cor);
                 getWindow().setNavigationBarColor(cor);
                 View d = getWindow().getDecorView();
