@@ -10,7 +10,7 @@ P=${PREFIXO:-}
 xcrun simctl list devices | grep "$ID"; date +%T; lim 420 xcrun simctl bootstatus "$ID" -b; date +%T
 lim 180 xcrun simctl install "$ID" saida/QuadraNBA.app || exit 1
 abre() { SIMCTL_CHILD_QUADRA_ROTA="$1" lim 150 xcrun simctl launch --terminate-running-process "$ID" $APP; }
-vivo() { lim 30 xcrun simctl spawn "$ID" launchctl list 2>/dev/null | grep $APP >/dev/null; }
+vivo() { for _ in 1 2 3; do lim 45 xcrun simctl spawn "$ID" launchctl list 2>/dev/null | grep $APP >/dev/null && return; sleep 5; done; return 1; } # em Mac lento, a lista demora a responder
 foto() { lim 60 xcrun simctl io "$ID" screenshot --type=jpeg "telas/$P$1.jpg" >/dev/null 2>&1; }
 FALHA=0; n=0
 for r in "${ROTAS[@]}"; do

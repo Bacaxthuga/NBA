@@ -6,7 +6,7 @@ on:
   push:
     paths: ['ios/**', 'cmd/movel/**', '.github/workflows/iphone.yml']
 permissions:
-  contents: write
+  contents: read
 concurrency: { group: iphone, cancel-in-progress: true }
 jobs:
   montar:
@@ -32,10 +32,3 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: telas, path: telas/* }
-      - name: Guardar o resultado em um ramo temporário
-        if: always()
-        run: |
-          mkdir -p "$RUNNER_TEMP/r/telas"; cp saida/*.ipa "$RUNNER_TEMP/r/"; cp telas/* "$RUNNER_TEMP/r/telas/" || true
-          cd "$RUNNER_TEMP/r"; git init -qb iphone-saida; git add -A
-          git -c user.name=Quadra -c user.email=quadra@localhost commit -qm "Saída do iPhone"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" iphone-saida

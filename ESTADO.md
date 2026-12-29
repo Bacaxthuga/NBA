@@ -72,7 +72,7 @@ réplica PostgreSQL, estudo de 13 modelos, instalador, versão portátil e códi
 | Android 14 simulado, 10.4.1 com 2 temporadas | Início, Jogos, Boletim, Previsões, pré-jogo, jogo, equipe, atleta e Sobre | sem erro; nenhum controle além da borda e nenhum nome cortado, por medição na página |
 | Ollama 0.40.26 no Linux | lista de modelos, confirmação e resposta, com um modelo minúsculo | passou; o texto do modelo de teste não tem valor |
 | Motor em ARM64 com qemu | API de estado, tabelas, arremessos, jogo e previsões; conversão de 2023–24 | respostas certas; conversão com as mesmas contagens |
-| iPhone simulado em um Mac do GitHub | `ios/simular.sh`: abre nove páginas, sai e volta, tema escuro | @IPHONE@ |
+| iPhone simulado em um Mac do GitHub | `ios/simular.sh` no iPhone 16 (16 páginas, em três execuções) e no iPhone SE (tela inicial): sai e volta, tema claro e escuro | todas as telas conferidas por imagem e nenhum relatório de queda; em Mac lento, o simulador passou do tempo em três aberturas |
 | PostgreSQL 16 | réplica executada duas vezes | 98.709 linhas, sem duplicar |
 | Logos e fotos do site da NBA | 30 logos e 5 fotos baixados e exibidos na interface | todos corretos; o Chromium de teste não os baixou sozinho, então os arquivos reais foram entregues a ele |
 | Box score refeito pelos lances, 30 jogos | 7.932 valores | 7.914 iguais; faltas e assistências divergem em 18 |
@@ -84,7 +84,7 @@ No mesmo dia, a 10.2.0: instalador, atalhos, 31 temporadas, caderno SQL e Python
 ## Pendências
 - No Windows real: serviço na entrada da sessão, troca de cópia do serviço e a barra de título da 10.2.1.
 - Celular: nenhum teste em aparelho real. O caderno em Python não foi aberto no Android simulado.
-- iPhone: instalar em um aparelho real, o que exige assinar com um Apple ID.
+- iPhone: instalar em um aparelho real, o que exige assinar com um Apple ID. O .ipa entregue recebe `saida/temporadas.zip` depois de montado, porque as temporadas não vão ao repositório público.
 - OpenAI: a tela e a confirmação existem, mas nenhuma chamada real foi feita.
 - Assinatura digital: depende de um certificado.
 
