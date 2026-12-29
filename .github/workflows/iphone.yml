@@ -6,7 +6,7 @@ on:
   push:
     paths: ['ios/**', 'cmd/movel/**', '.github/workflows/iphone.yml']
 permissions:
-  contents: read
+  contents: write
 concurrency: { group: iphone, cancel-in-progress: true }
 jobs:
   montar:
@@ -18,6 +18,8 @@ jobs:
         with: { go-version: '1.27.4', cache: false }
       - name: Montar para o aparelho
         run: ios/montar.sh aparelho
+      - uses: actions/upload-artifact@v4
+        with: { name: iphone, path: saida/*.ipa }
       - name: Baixar duas temporadas para o teste
         run: |
           go run -mod=vendor ./cmd/dados -baixar -de 2025 -ate 2026 -paralelo 2 -bruto "$RUNNER_TEMP/bruto" -destino Dados
@@ -25,11 +27,17 @@ jobs:
       - name: Montar para o simulador
         run: ios/montar.sh simulador saida/temporadas.zip
       - name: Abrir no iPhone simulado
-        run: bash ios/simular.sh
+        timeout-minutes: 20
+        run: |
+          bash ios/simular.sh
+          APARELHO='iPhone SE (3rd generation)' PREFIXO=se_ bash ios/simular.sh "" previsoes
       - uses: actions/upload-artifact@v4
         if: always()
-        with:
-          name: iphone
-          path: |
-            saida/*.ipa
-            telas/*
+        with: { name: telas, path: telas/* }
+      - name: Guardar o resultado em um ramo temporário
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/r/telas"; cp saida/*.ipa "$RUNNER_TEMP/r/"; cp telas/* "$RUNNER_TEMP/r/telas/" || true
+          cd "$RUNNER_TEMP/r"; git init -qb iphone-saida; git add -A
+          git -c user.name=Quadra -c user.email=quadra@localhost commit -qm "Saída do iPhone"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" iphone-saida

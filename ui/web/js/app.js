@@ -106,7 +106,7 @@ export async function render(manter) {
   const rolagem = manter ? c.scrollTop : 0;
   const t = setTimeout(() => n === pagina && trocar(c, carga()), manter ? 600 : 90);
   try {
-    if (!est.info.temporadas.some(t => t.instalada) && !['tarefas', 'ajustes', 'sobre'].includes(r)) { clearTimeout(t); return trocar(c, h('div.vazio', h('h1', 'Nenhuma temporada instalada'), h('p', 'A pasta Dados não está ao lado do aplicativo. Baixe as temporadas que quiser estudar.'), h('a.bt.p', { href: '#/tarefas' }, 'Baixar temporadas'))); }
+    if (!est.info.temporadas.some(t => t.instalada) && !['tarefas', 'ajustes', 'sobre'].includes(r)) { clearTimeout(t); return trocar(c, faltaTemporada(est.info.temporadas.find(t => t.ano === est.ctx.ano) || est.info.temporadas[0], 'Nenhuma temporada instalada', h('p', est.info.sistema ? 'O aplicativo veio sem dados. Baixe a primeira temporada para começar.' : 'A pasta Dados não está ao lado do aplicativo. Coloque-a lá, ou baixe a primeira temporada.'))); }
     const sel = est.info.temporadas.find(t => t.ano === est.ctx.ano);
     if (sel && !sel.instalada && !['tarefas', 'ajustes', 'sobre'].includes(r)) { clearTimeout(t); document.title = sel.nome + ' | Quadra NBA'; return trocar(c, faltaTemporada(sel)); }
     if (est.info.temporadas.some(t => t.instalada) && sel?.instalada !== false) await temporada();

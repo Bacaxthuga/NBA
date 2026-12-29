@@ -19,7 +19,7 @@ import (
 	"quadranba/ui"
 )
 
-var Versao = "10.4.0"
+var Versao = "10.4.1"
 
 func pastaUsuario() string {
 	if p := os.Getenv("QUADRA_PASTA"); p != "" {

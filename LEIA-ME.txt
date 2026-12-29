@@ -1,8 +1,8 @@
-QUADRA NBA 10.4.0
+QUADRA NBA 10.4.1
 Estatísticas, arremessos, previsões e relatórios da NBA para Windows 10 e 11 (64 bits).
 
 COMO ABRIR
-1. Instalador: extraia QuadraNBA_10.4.0_Instalador.zip e execute o arquivo que está dentro. Ele instala só para o seu usuário e cria o atalho.
+1. Instalador: extraia QuadraNBA_10.4.1_Instalador.zip e execute o arquivo que está dentro. Ele instala só para o seu usuário e cria o atalho.
 2. Portátil: extraia o ZIP inteiro em uma pasta sua (não em Arquivos de Programas) e abra QuadraNBA.exe.
 O Windows pode mostrar o aviso do SmartScreen, porque o programa não tem assinatura digital paga. Use
 "Mais informações" e "Executar assim mesmo" se você baixou o arquivo da fonte certa.
@@ -20,7 +20,7 @@ O serviço em segundo plano vem desligado e pode ser ligado em Tarefas e dados, 
 Não apague nem mova essa pasta enquanto ele estiver ligado, ou use lá o botão Usar esta cópia.
 
 ATUALIZAR O PROGRAMA
-Quem tem uma versão anterior, desde a 10.0.0, usa Ajustes, Atualização do aplicativo, e escolhe QuadraNBA_10.4.0_Atualizacao.zip sem extrair. O arquivo é
+Quem tem uma versão anterior, desde a 10.0.0, usa Ajustes, Atualização do aplicativo, e escolhe QuadraNBA_10.4.1_Atualizacao.zip sem extrair. O arquivo é
 conferido antes da troca, a versão anterior fica guardada e pode voltar pelo mesmo lugar. Feche e abra o programa. Quem vem da
 10.0.0 recebe na primeira abertura as tabelas que ela não tinha, o que leva até um ou dois minutos em segundo plano. Rodar o instalador de uma versão nova também atualiza e mantém seus dados.
 

@@ -1,4 +1,4 @@
-# Estado do Quadra NBA 10.4.0
+# Estado do Quadra NBA 10.4.1
 
 Atualizado em 29/12/2026.
 

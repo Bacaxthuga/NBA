@@ -1,4 +1,4 @@
-COMPILAR O QUADRA NBA 10.4.0
+COMPILAR O QUADRA NBA 10.4.1
 
 NO WINDOWS
 1. Instale o Go 1.27.4 ou posterior (https://go.dev/dl/).
