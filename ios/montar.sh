@@ -2,20 +2,20 @@
 # Monta o aplicativo do iPhone em um Mac com o Xcode, sem assinatura.
 # Uso: ios/montar.sh aparelho|simulador [temporadas.zip]
 #   aparelho   gera saida/QuadraNBA_<versão>_iPhone.ipa; para instalar, é preciso assinar com um Apple ID
-#   simulador  gera saida/QuadraNBA.app para o iPhone simulado
+#   simulador  gera saida/QuadraNBA.app para o iPhone simulado, em Mac com Apple Silicon ou Intel
 # temporadas.zip sai de "python recursos/android.py --so-temporadas"; sem ele, o aplicativo abre sem dados.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ALVO=${1:-aparelho}; DADOS=${2:-}
 V=$(sed -nE 's/.*Versao = "([0-9.]+)".*/\1/p' cmd/quadra/main.go | head -1)
 case $ALVO in
-  aparelho) KIT=iphoneos; TRIPLA=arm64-apple-ios15.0; MIN=-miphoneos-version-min=15.0 ;;
-  simulador) KIT=iphonesimulator; TRIPLA=arm64-apple-ios15.0-simulator; MIN=-mios-simulator-version-min=15.0 ;;
+  aparelho) KIT=iphoneos; ARQ=arm64; TRIPLA=arm64-apple-ios15.0; MIN=-miphoneos-version-min=15.0 ;;
+  simulador) KIT=iphonesimulator; ARQ=$(uname -m); TRIPLA=$ARQ-apple-ios15.0-simulator; MIN=-mios-simulator-version-min=15.0 ;;
   *) echo "alvo desconhecido: $ALVO"; exit 1 ;;
 esac
 SDK=$(xcrun --sdk $KIT --show-sdk-path); T=$(mktemp -d); APP=$T/Payload/QuadraNBA.app; mkdir -p "$APP" saida
-F="-isysroot $SDK -arch arm64 $MIN"
-GOOS=ios GOARCH=arm64 CGO_ENABLED=1 CC="$(xcrun --sdk $KIT -f clang)" CGO_CFLAGS="$F" CGO_LDFLAGS="$F" \
+F="-isysroot $SDK -arch $ARQ $MIN"
+GOOS=ios GOARCH=${ARQ/x86_64/amd64} CGO_ENABLED=1 CC="$(xcrun --sdk $KIT -f clang)" CGO_CFLAGS="$F" CGO_LDFLAGS="$F" \
   go build -mod=vendor -buildvcs=false -trimpath -buildmode=c-archive -ldflags "-s -w -X main.Versao=$V" -o "$T/libquadra.a" ./cmd/movel
 xcrun --sdk $KIT swiftc -sdk "$SDK" -target $TRIPLA -swift-version 5 -O -parse-as-library -import-objc-header ios/Nucleo.h ios/Aplicativo.swift "$T/libquadra.a" \
   -framework UIKit -framework WebKit -framework Network -framework Security -framework CoreFoundation -lresolv -o "$APP/QuadraNBA"
