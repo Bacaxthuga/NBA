@@ -83,8 +83,8 @@ No mesmo dia, a 10.2.0: instalador, atalhos, 31 temporadas, caderno SQL e Python
 
 ## Pendências
 - No Windows real: serviço na entrada da sessão, troca de cópia do serviço e a barra de título da 10.2.1.
-- Celular: nenhum teste em aparelho real. O caderno em Python não foi aberto no Android simulado.
-- iPhone: instalar em um aparelho real, o que exige assinar com um Apple ID. O .ipa entregue recebe `saida/temporadas.zip` depois de montado, porque as temporadas não vão ao repositório público.
+- Android: nenhum teste em aparelho real. O caderno em Python não foi aberto no Android simulado.
+- iPhone: a 10.4.1 foi instalada com o Sideloadly 0.80 e abriu em um aparelho real com iOS 27.0.1 (29/12/2026). Falta percorrer as telas, exportar, abrir um `.quadra` e usar o caderno em Python nele. O .ipa entregue recebe `saida/temporadas.zip` depois de montado, porque as temporadas não vão ao repositório público.
 - OpenAI: a tela e a confirmação existem, mas nenhuma chamada real foi feita.
 - Assinatura digital: depende de um certificado.
 
