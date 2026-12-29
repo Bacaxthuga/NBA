@@ -1,0 +1,35 @@
+# Monta o aplicativo do iPhone em um Mac do GitHub, abre no iPhone simulado com duas temporadas e guarda as telas.
+# O .ipa publicado aqui sai sem temporadas: a base de dados não é redistribuída.
+name: iPhone
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ios/**', 'cmd/movel/**', '.github/workflows/iphone.yml']
+permissions:
+  contents: read
+concurrency: { group: iphone, cancel-in-progress: true }
+jobs:
+  montar:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.27.4', cache: false }
+      - name: Montar para o aparelho
+        run: ios/montar.sh aparelho
+      - name: Baixar duas temporadas para o teste
+        run: |
+          go run -mod=vendor ./cmd/dados -baixar -de 2025 -ate 2026 -paralelo 2 -bruto "$RUNNER_TEMP/bruto" -destino Dados
+          python3 recursos/android.py --so-temporadas; ls -la saida
+      - name: Montar para o simulador
+        run: ios/montar.sh simulador saida/temporadas.zip
+      - name: Abrir no iPhone simulado
+        run: bash ios/simular.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone
+          path: |
+            saida/*.ipa
+            telas/*

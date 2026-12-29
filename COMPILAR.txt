@@ -1,0 +1,52 @@
+COMPILAR O QUADRA NBA 10.4.0
+
+NO WINDOWS
+1. Instale o Go 1.27.4 ou posterior (https://go.dev/dl/).
+2. Abra Gerar_Executavel.cmd. Ele verifica, testa e gera QuadraNBA.exe nesta pasta. "Gerar_Executavel.cmd rapido" pula os testes.
+   As dependências estão em vendor, então não é preciso internet.
+3. Para o programa completo, copie Dados e Runtime da versão portátil para o lado do executável, ou gere:
+     python recursos\empacotar.py runtime
+     go run ./cmd/dados -baixar -bruto bruto -destino Dados
+
+PREVISÕES
+go run ./cmd/dados -destino Dados -atributos atributos.csv -de 2002 -ate 2026
+python tools/pesos.py atributos.csv      (refaz internal/motor/pesos.go)
+
+TESTES
+go vet -buildvcs=false ./...
+go test -buildvcs=false ./...
+Os testes sobre a base real usam a pasta Dados do projeto, ou a indicada em QUADRA_DADOS. Sem ela, são pulados e o Go avisa com -v.
+python tools/testar_10.py <binário_local> <caminho_do_Chromium> [pasta_Dados]
+Precisa de: pip install playwright openpyxl. O binário local é o programa compilado para o sistema em que o teste roda.
+
+PACOTES
+python recursos/empacotar.py exe runtime portatil instalador fonte     (instalador exige o NSIS 3 no PATH)
+python recursos/empacotar.py atualizacao 10.0.0                       (pacote incremental; 10.0.0 é a versão mínima)
+Se a base mudou, indique em QUADRA_DADOS_ANTERIORES a pasta Dados da versão mínima: o pacote leva só o que mudou.
+
+ANDROID
+Precisa do JDK 17 ou posterior, do Android SDK (build-tools 36.0.0 e platforms android-36) em ANDROID_SDK e do NDK r28 em ANDROID_NDK. No Linux:
+  python recursos/android.py                      (todas as temporadas; --desde 2022 inclui só as mais recentes)
+QUADRA_CHAVE aponta para a chave .p12 e QUADRA_CHAVE_SENHA traz a senha. O Android só atualiza por cima se a chave for a mesma.
+
+IPHONE
+Precisa de um Mac com o Xcode 16 e o Go. "ios/montar.sh simulador" gera o aplicativo para o iPhone simulado e "ios/montar.sh aparelho" gera um .ipa sem
+assinatura. As temporadas vão no arquivo criado por "python recursos/android.py --so-temporadas". .github/workflows/iphone.yml faz o mesmo em um Mac do GitHub.
+
+ASSINATURA DIGITAL (opcional)
+Defina QUADRA_ASSINAR antes de empacotar. O comando assina o programa, o desinstalador e o instalador. Exemplo com o signtool do
+Windows SDK e o certificado já disponível no Windows:
+  set QUADRA_ASSINAR=signtool sign /fd SHA256 /td SHA256 /tr http://time.certum.pl /n "NOME NO CERTIFICADO" {arquivo}
+Não escreva senha nem chave no comando: o signtool usa a loja de certificados ou pede o PIN. Nada disso é gravado no projeto.
+
+ESTRUTURA
+cmd/quadra        programa, janela nativa e serviço      cmd/dados       coleta e conversão das temporadas
+cmd/movel         motor para Android e iPhone            android, ios    janelas do celular
+internal/base     leitura, conversão e gravação Parquet  internal/motor  cálculos
+internal/loja     SQLite, migrações e backups            internal/tarefas  agenda e capturas
+internal/api      API local                              internal/franquia  modo Franquia
+internal/relatorio  PDF, Excel, PowerPoint e HTML        internal/atualiza  atualização e retorno
+ui/web            interface                              tools           teste da interface e estudo de modelos
+recursos          ícone, instalador e empacotamento
+Ícone e manifesto do Windows: recursos/winres.json, gerado com go-winres em cmd/quadra/rsrc_windows_amd64.syso.
+ESTADO.md registra os testes realizados e as pendências.

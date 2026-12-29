@@ -1,0 +1,293 @@
+{
+ "descricao": "32.190 jogos de 2001–02 a 2025–26, temporada regular, play-in e playoffs. Treino em 25.691 jogos até 2022–23. A conversão de margem em chance e os pesos da combinação usam a validação; o teste não influenciou nenhuma escolha.",
+ "validacaoPeriodo": "2023–24 e 2024–25",
+ "testePeriodo": "2025–26",
+ "validacao": [
+  {
+   "nome": "Combinação ponderada",
+   "brier": 0.2098,
+   "logloss": 0.6064,
+   "acerto": 65.6,
+   "mae": 11.05,
+   "n": 2640
+  },
+  {
+   "nome": "Poisson (pontos de cada equipe)",
+   "brier": 0.2103,
+   "logloss": 0.6075,
+   "acerto": 66.2,
+   "mae": 11.07,
+   "n": 2640
+  },
+  {
+   "nome": "Rede neural densa",
+   "brier": 0.2104,
+   "logloss": 0.6077,
+   "acerto": 65.9,
+   "mae": 11.07,
+   "n": 2640
+  },
+  {
+   "nome": "LightGBM",
+   "brier": 0.2111,
+   "logloss": 0.6098,
+   "acerto": 65.8,
+   "mae": 11.1,
+   "n": 2640
+  },
+  {
+   "nome": "XGBoost",
+   "brier": 0.2112,
+   "logloss": 0.6099,
+   "acerto": 65.4,
+   "mae": 11.1,
+   "n": 2640
+  },
+  {
+   "nome": "CatBoost",
+   "brier": 0.2112,
+   "logloss": 0.6099,
+   "acerto": 65.6,
+   "mae": 11.1,
+   "n": 2640
+  },
+  {
+   "nome": "Bayesiano hierárquico dinâmico",
+   "brier": 0.212,
+   "logloss": 0.6109,
+   "acerto": 65.8,
+   "mae": 11.11,
+   "n": 2640
+  },
+  {
+   "nome": "Extra Trees",
+   "brier": 0.2117,
+   "logloss": 0.6111,
+   "acerto": 66.1,
+   "mae": 11.13,
+   "n": 2640
+  },
+  {
+   "nome": "Random Forest",
+   "brier": 0.2127,
+   "logloss": 0.6135,
+   "acerto": 65.6,
+   "mae": 11.17,
+   "n": 2640
+  },
+  {
+   "nome": "Séries exponenciais (Holt)",
+   "brier": 0.2143,
+   "logloss": 0.6165,
+   "acerto": 64.8,
+   "mae": 11.27,
+   "n": 2640
+  },
+  {
+   "nome": "LSTM",
+   "brier": 0.2153,
+   "logloss": 0.6195,
+   "acerto": 64.7,
+   "mae": 11.28,
+   "n": 2640
+  },
+  {
+   "nome": "Referência simples: mando e campanha",
+   "brier": 0.2163,
+   "logloss": 0.6199,
+   "acerto": 65.0,
+   "mae": 11.4,
+   "n": 2640
+  },
+  {
+   "nome": "Transformer",
+   "brier": 0.2165,
+   "logloss": 0.6221,
+   "acerto": 64.5,
+   "mae": 11.31,
+   "n": 2640
+  },
+  {
+   "nome": "RNN",
+   "brier": 0.2168,
+   "logloss": 0.6228,
+   "acerto": 64.7,
+   "mae": 11.36,
+   "n": 2640
+  }
+ ],
+ "teste": [
+  {
+   "nome": "Bayesiano hierárquico dinâmico",
+   "brier": 0.2045,
+   "logloss": 0.5964,
+   "acerto": 68.4,
+   "mae": 11.4,
+   "n": 1322
+  },
+  {
+   "nome": "Combinação ponderada",
+   "brier": 0.2055,
+   "logloss": 0.5979,
+   "acerto": 68.8,
+   "mae": 11.46,
+   "n": 1322
+  },
+  {
+   "nome": "CatBoost",
+   "brier": 0.2061,
+   "logloss": 0.599,
+   "acerto": 67.5,
+   "mae": 11.53,
+   "n": 1322
+  },
+  {
+   "nome": "Rede neural densa",
+   "brier": 0.2063,
+   "logloss": 0.5993,
+   "acerto": 68.7,
+   "mae": 11.46,
+   "n": 1322
+  },
+  {
+   "nome": "Séries exponenciais (Holt)",
+   "brier": 0.2063,
+   "logloss": 0.5996,
+   "acerto": 68.0,
+   "mae": 11.53,
+   "n": 1322
+  },
+  {
+   "nome": "XGBoost",
+   "brier": 0.2066,
+   "logloss": 0.6,
+   "acerto": 67.6,
+   "mae": 11.53,
+   "n": 1322
+  },
+  {
+   "nome": "LightGBM",
+   "brier": 0.2067,
+   "logloss": 0.6004,
+   "acerto": 67.5,
+   "mae": 11.53,
+   "n": 1322
+  },
+  {
+   "nome": "Random Forest",
+   "brier": 0.2069,
+   "logloss": 0.6014,
+   "acerto": 67.6,
+   "mae": 11.58,
+   "n": 1322
+  },
+  {
+   "nome": "Poisson (pontos de cada equipe)",
+   "brier": 0.2069,
+   "logloss": 0.6015,
+   "acerto": 68.5,
+   "mae": 11.47,
+   "n": 1322
+  },
+  {
+   "nome": "Extra Trees",
+   "brier": 0.2074,
+   "logloss": 0.6019,
+   "acerto": 67.8,
+   "mae": 11.58,
+   "n": 1322
+  },
+  {
+   "nome": "LSTM",
+   "brier": 0.2117,
+   "logloss": 0.6115,
+   "acerto": 66.4,
+   "mae": 11.75,
+   "n": 1322
+  },
+  {
+   "nome": "Referência simples: mando e campanha",
+   "brier": 0.2114,
+   "logloss": 0.6116,
+   "acerto": 67.2,
+   "mae": 11.87,
+   "n": 1322
+  },
+  {
+   "nome": "Transformer",
+   "brier": 0.2117,
+   "logloss": 0.6117,
+   "acerto": 67.5,
+   "mae": 11.74,
+   "n": 1322
+  },
+  {
+   "nome": "RNN",
+   "brier": 0.2119,
+   "logloss": 0.6121,
+   "acerto": 66.7,
+   "mae": 11.77,
+   "n": 1322
+  }
+ ],
+ "conclusao": "O melhor na validação foi Combinação ponderada. No teste ele teve log loss 0,598 contra 0,612 da referência simples; a vantagem por jogo ficou entre 0,004 e 0,024 (intervalo de 95% por reamostragem). No mesmo período, o modelo em uso no aplicativo (atletas, equipe e boletim) teve log loss 0,593 e acerto de 68,8% em 1322 jogos. Trocar de algoritmo mudou pouco. O ganho maior veio de acrescentar informação: o aplicativo usa um modelo linear com a produção de cada atleta e o boletim de lesões, que nenhum destes modelos recebe.",
+ "atributos": "Elo, dias de descanso, jogos em dias seguidos e em quatro dias, aproveitamento, playoffs e médias móveis (meias-vidas de 8 e 25 jogos, ajustadas ao adversário) de ORtg, DRtg, ritmo, eFG%, eFG% sofrido, erros, rebote ofensivo, bolas de três e lances livres. Atletas e lesões não entraram neste estudo.",
+ "modelos": [
+  {
+   "nome": "Referência simples: mando e campanha",
+   "det": "Regressão logística com a diferença de aproveitamento encolhido e o mando."
+  },
+  {
+   "nome": "Poisson (pontos de cada equipe)",
+   "det": "Duas regressões de Poisson, uma para os pontos do mandante e outra para os do visitante."
+  },
+  {
+   "nome": "Bayesiano hierárquico dinâmico",
+   "det": "Ataque e defesa de cada equipe com distribuição comum da liga, atualizados jogo a jogo por filtro gaussiano."
+  },
+  {
+   "nome": "Séries exponenciais (Holt)",
+   "det": "Suavização exponencial com nível e tendência amortecida da margem ajustada ao adversário."
+  },
+  {
+   "nome": "Random Forest",
+   "det": "400 árvores, mínimo de 25 jogos por folha."
+  },
+  {
+   "nome": "Extra Trees",
+   "det": "400 árvores, mínimo de 15 jogos por folha."
+  },
+  {
+   "nome": "XGBoost",
+   "det": "350 árvores de profundidade 3, taxa 0,025."
+  },
+  {
+   "nome": "LightGBM",
+   "det": "350 árvores de 8 folhas, taxa 0,025."
+  },
+  {
+   "nome": "CatBoost",
+   "det": "500 árvores de profundidade 4, taxa 0,03."
+  },
+  {
+   "nome": "Rede neural densa",
+   "det": "Uma camada de 32 unidades, média de duas sementes."
+  },
+  {
+   "nome": "RNN",
+   "det": "Rede recorrente simples de 24 unidades sobre os últimos 12 jogos de cada equipe, sem as médias prontas."
+  },
+  {
+   "nome": "LSTM",
+   "det": "LSTM de 24 unidades sobre os últimos 12 jogos de cada equipe, sem as médias prontas."
+  },
+  {
+   "nome": "Transformer",
+   "det": "Uma camada de atenção com duas cabeças sobre os últimos 12 jogos de cada equipe, sem as médias prontas."
+  },
+  {
+   "nome": "Combinação ponderada",
+   "det": "Pesos achados na validação: Poisson (pontos de cada equipe) 35%, Rede neural densa 29%, LSTM 22%, Bayesiano hierárquico dinâmico 13%."
+  }
+ ]
+}

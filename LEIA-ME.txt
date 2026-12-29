@@ -1,0 +1,51 @@
+QUADRA NBA 10.4.0
+Estatísticas, arremessos, previsões e relatórios da NBA para Windows 10 e 11 (64 bits).
+
+COMO ABRIR
+1. Instalador: extraia QuadraNBA_10.4.0_Instalador.zip e execute o arquivo que está dentro. Ele instala só para o seu usuário e cria o atalho.
+2. Portátil: extraia o ZIP inteiro em uma pasta sua (não em Arquivos de Programas) e abra QuadraNBA.exe.
+O Windows pode mostrar o aviso do SmartScreen, porque o programa não tem assinatura digital paga. Use
+"Mais informações" e "Executar assim mesmo" se você baixou o arquivo da fonte certa.
+O Microsoft Edge WebView2 já vem no Windows 11 e na maioria dos Windows 10. Se faltar, o programa avisa.
+
+ONDE FICAM AS COISAS
+Dados      base histórica, ao lado do executável (temporadas de 1996-97 a 2026-27)
+Runtime    Python e DuckDB usados pelo Caderno SQL
+%LOCALAPPDATA%\QuadraNBA   preferências, listas, notas, previsões registradas, franquias e backups
+Apagar ou trocar o programa não apaga essa última pasta.
+
+ATUALIZAR OS DADOS
+Tarefas e dados mostra cada rotina. Com o programa aberto e com internet, a temporada atual é renovada sozinha.
+O serviço em segundo plano vem desligado e pode ser ligado em Tarefas e dados, que mostra por qual pasta ele inicia.
+Não apague nem mova essa pasta enquanto ele estiver ligado, ou use lá o botão Usar esta cópia.
+
+ATUALIZAR O PROGRAMA
+Quem tem uma versão anterior, desde a 10.0.0, usa Ajustes, Atualização do aplicativo, e escolhe QuadraNBA_10.4.0_Atualizacao.zip sem extrair. O arquivo é
+conferido antes da troca, a versão anterior fica guardada e pode voltar pelo mesmo lugar. Feche e abra o programa. Quem vem da
+10.0.0 recebe na primeira abertura as tabelas que ela não tinha, o que leva até um ou dois minutos em segundo plano. Rodar o instalador de uma versão nova também atualiza e mantém seus dados.
+
+NO CELULAR
+O aplicativo para Android vem em um arquivo separado, .apk. Para levar favoritos, notas e listas, use Ajustes, Computador e celular: gere o
+arquivo em um aparelho e abra no outro.
+
+ENCERRAR
+X, Alt+F4, Ctrl+Q ou Encerrar Quadra. Se o serviço opcional estiver ligado, só ele continua.
+
+INTEGRAÇÕES OPCIONAIS (variáveis de ambiente do Windows)
+OPENAI_API_KEY          comentário de texto pela OpenAI, sempre com confirmação antes do envio
+QUADRA_OPENAI_MODELO    nome do modelo da OpenAI
+QUADRA_POSTGRES_URL     réplica para PostgreSQL
+O Ollama é reconhecido sozinho quando está aberto neste computador.
+
+SE ALGO FALHAR
+Em Sobre, Ver registro de diagnóstico mostra versão, rotinas e falhas recentes, sem dados pessoais, e salva em um arquivo.
+Nada é enviado a ninguém.
+
+LIMITES DA BASE
+Fonte: sportsdataverse-data, com origem nas páginas públicas da NBA. Não há salários nem votação de prêmios da
+temporada em curso. Tipos de jogada começam em 2015-16, rastreamento em 2013-14, esforço nos playoffs de 2015-16 e notas de
+movimentação em janeiro de 2026. O placar ao vivo usa a NBA e, se ela recusar o acesso, a ESPN. Boletins de lesão começam em 2018-19 e marcação individual em
+2017-18. Antes de 2015-16 as formações vêm do lance a
+lance, conferidas com os minutos oficiais; jogos que não fecham são marcados. O que falta aparece como indisponível.
+
+O Quadra NBA é um projeto pessoal e não tem vínculo com a NBA.
