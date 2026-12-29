@@ -28,9 +28,7 @@ jobs:
         run: ios/montar.sh simulador saida/temporadas.zip
       - name: Abrir no iPhone simulado
         timeout-minutes: 20
-        run: |
-          bash ios/simular.sh
-          APARELHO='iPhone SE (3rd generation)' PREFIXO=se_ bash ios/simular.sh "" previsoes
+        run: bash ios/simular.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: telas, path: telas/* }

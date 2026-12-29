@@ -22,9 +22,9 @@ async def main():
         b = await pw.chromium.launch(executable_path=CR, args=['--autoplay-policy=no-user-gesture-required']); sem = asyncio.Semaphore(3)
         async def um(f):
             async with sem:  # cada teste usa um programa próprio, com preferências próprias
-                pasta = f'{tmp}/{f.__name__}'; os.makedirs(pasta); U_PASTA[f.__name__] = pasta; p = subprocess.Popen([BIN, '-servidor', '-dados', poucas if f is t_coleta else leve if f is t_leve else DADOS], stdout=subprocess.PIPE, stderr=open(pasta + '/erros.txt', 'w'), env={**os.environ, 'QUADRA_PASTA': pasta, **({'HTTPS_PROXY': 'http://127.0.0.1:9'} if f is t_rede_fora else {}), **({'QUADRA_BAIXADOS': pasta} if f in (t_salvar, t_pessoal) else {})}, text=True); U = p.stdout.readline().strip()
+                pasta = f'{tmp}/{f.__name__}'; os.makedirs(pasta); U_PASTA[f.__name__] = pasta; p = subprocess.Popen([BIN, '-servidor', '-dados', poucas if f is t_coleta else leve if f is t_leve else pasta + '/nada' if f is t_vazio else DADOS], stdout=subprocess.PIPE, stderr=open(pasta + '/erros.txt', 'w'), env={**os.environ, 'QUADRA_PASTA': pasta, **({'HTTPS_PROXY': 'http://127.0.0.1:9'} if f is t_rede_fora else {}), **({'QUADRA_BAIXADOS': pasta} if f in (t_salvar, t_pessoal) else {})}, text=True); U = p.stdout.readline().strip()
                 c = await b.new_context(viewport={'width': 1440, 'height': 900}, locale='pt-BR', accept_downloads=True); pg = await c.new_page(); pg.set_default_timeout(20000); er = []; ini = time.time()
-                pg.on('pageerror', lambda e: None if f is t_caderno and 'call stack' in str(e) else er.append(str(e)[:200])); pg.on('console', lambda m: er.append(m.text[:200]) if m.type == 'error' and 'ERR_' not in m.text and '403' not in m.text and not (f in (t_caderno, t_salvar, t_pessoal, t_rede_fora, t_coleta, t_ollama) and '400' in m.text) and not (f is t_caderno and ('fatal error' in m.text or 'call stack' in m.text)) else None)
+                pg.on('pageerror', lambda e: None if f is t_caderno and 'call stack' in str(e) else er.append(str(e)[:200])); pg.on('console', lambda m: er.append(m.text[:200]) if m.type == 'error' and 'ERR_' not in m.text and '403' not in m.text and not (f in (t_caderno, t_salvar, t_pessoal, t_rede_fora, t_coleta, t_ollama, t_vazio) and '400' in m.text) and not (f is t_caderno and ('fatal error' in m.text or 'call stack' in m.text)) else None)
                 try: await f(pg, U)
                 except Exception as e: ok(f.__name__[2:] + ': concluiu', False, repr(e)[:300]); await pg.screenshot(path=f'{tmp}/{f.__name__}.png')
                 finally: p.terminate()
@@ -309,6 +309,12 @@ async def t_ollama(pg, U):
         if srv: ok('Ollama: vai exatamente o texto mostrado', Ollama.pedido['messages'][1]['content'] == tx and Ollama.pedido['model'] == ms[0])
         r = await api(pg, U, 'ia/enviar', {'destino': 'ollama', 'modelo': 'outro', 'texto': 'x', 'confirmado': True}); ok('Ollama: modelo que não existe é recusado', 'não está mais instalado' in json.dumps(r, ensure_ascii=False), r)
     finally: srv and srv.shutdown()
+
+async def t_vazio(pg, U):  # primeira abertura sem nenhuma temporada, como no iPhone
+    pedidos = []
+    async def baixar(r): pedidos.append(r.request.url.split('/')[-2]); await r.fulfill(json={'erro': 'A temporada não foi baixada: sem conexão com a internet'}, status=400)
+    await pg.route('**/api/temporadas/*/baixar', baixar); await pg.goto(U); await pg.wait_for_selector('.falta-temporada'); v = await pg.inner_text('#conteudo'); ok('Sem dados, a primeira tela oferece baixar a temporada atual', 'Nenhuma temporada instalada' in v and 'Baixar 2026–27' in v, v[:200])
+    await pg.get_by_role('button', name='Baixar 2026–27').click(); await pg.wait_for_selector('.falta-temporada .ruim'); ok('Sem dados e sem internet, a falha é explicada e o botão continua', pedidos == ['2026'] and await pg.get_by_role('button', name='Baixar 2026–27').count() == 1, pedidos)
 
 async def t_leve(pg, U):  # pacote leve do celular: carreiras, recordes, draft e campeões seguem completos
     tx = lambda: pg.inner_text('#conteudo')

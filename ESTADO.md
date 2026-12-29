@@ -7,6 +7,11 @@ Coleta e conversão (1996–97 a 2026–27), motor, API local, janela WebView2, 
 gráficos, seis tipos de relatório em quatro formatos, Franquia, vídeo, caderno SQL e Python, agenda e serviço opcional, atualização e retorno,
 réplica PostgreSQL, estudo de 13 modelos, instalador, versão portátil e código-fonte.
 
+## Novo na 10.4.1
+- iPhone: compilado e aberto em um Mac do GitHub (`.github/workflows/iphone.yml`, `ios/montar.sh`, `ios/simular.sh`). O .ipa sai sem assinatura e sem temporadas; `QUADRA_ROTA` abre direto em uma página, só para testes.
+- Primeira abertura sem temporadas oferece baixar a atual na própria tela.
+- Pré-jogo no celular: equipes lado a lado, e chance, minutos e pontos antes do boletim.
+
 ## Novo na 10.4.0
 - Lesões (`internal/motor/ausencias.go`): duração mediana por região e gravidade, com Kaplan-Meier para contar quem ainda não voltou. G League à parte. `Situacao` traz dias fora, duração típica e amostra.
 - Chance de jogar antes do boletim (`internal/motor/presumir.go`), medida em 2021–22 a 2025–26 por motivo e jogos perdidos. Prevendo na véspera, o erro (Brier) de "joga ou não" foi de 0,30 para 0,13 a 0,14, o de minutos de 7,4 para 5,8 e o de pontos de 4,7 para 4,1. O log loss da vitória ficou praticamente igual (de 0,6019 para 0,6007 em 2023–24; de 0,6272 para 0,6259 em 2026–27, fora da amostra).
@@ -65,7 +70,7 @@ réplica PostgreSQL, estudo de 13 modelos, instalador, versão portátil e códi
 | Android 14 simulado, APK com as 31 temporadas | 12 telas, inclusive 1996–97, 1997–98 e 2005–06 | sem erro; abre em cerca de 6 s e usa 303 MB de memória |
 | Ollama 0.40.26 no Linux | lista de modelos, confirmação e resposta, com um modelo minúsculo | passou; o texto do modelo de teste não tem valor |
 | Motor em ARM64 com qemu | API de estado, tabelas, arremessos, jogo e previsões; conversão de 2023–24 | respostas certas; conversão com as mesmas contagens |
-| iPhone | interface em C de `cmd/movel` compilada e executada no Linux; sintaxe do Swift conferida | a janela em Swift ainda não foi compilada, porque exige um Mac |
+| iPhone simulado em um Mac do GitHub | `ios/simular.sh`: abre nove páginas, sai e volta, tema escuro | @IPHONE@ |
 | PostgreSQL 16 | réplica executada duas vezes | 98.709 linhas, sem duplicar |
 | Logos e fotos do site da NBA | 30 logos e 5 fotos baixados e exibidos na interface | todos corretos; o Chromium de teste não os baixou sozinho, então os arquivos reais foram entregues a ele |
 | Box score refeito pelos lances, 30 jogos | 7.932 valores | 7.914 iguais; faltas e assistências divergem em 18 |
@@ -77,7 +82,7 @@ No mesmo dia, a 10.2.0: instalador, atalhos, 31 temporadas, caderno SQL e Python
 ## Pendências
 - No Windows real: serviço na entrada da sessão, troca de cópia do serviço e a barra de título da 10.2.1.
 - Celular: nenhum teste em aparelho real. O caderno em Python não foi aberto no Android simulado.
-- iPhone: compilar em um Mac (`ios/montar.sh` ou `.github/workflows/iphone.yml`) e assinar.
+- iPhone: instalar em um aparelho real, o que exige assinar com um Apple ID.
 - OpenAI: a tela e a confirmação existem, mas nenhuma chamada real foi feita.
 - Assinatura digital: depende de um certificado.
 
